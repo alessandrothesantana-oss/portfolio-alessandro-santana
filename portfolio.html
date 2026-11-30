@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Metadados básicos e responsividade -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projetos desenvolvidos por Alessandro Santana de Araújo.">
+  <meta name="author" content="Alessandro Santana de Araújo">
+  <title>Portfólio | Alessandro Santana</title>
+  <!-- Folha de estilos única, compartilhada por todas as páginas -->
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ===== Cabeçalho com o menu fixo (igual em todas as páginas) ===== -->
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <a href="index.html" class="logo">Alessandro<span>.</span></a>
+
+      <!-- Menu principal: os 4 links obrigatórios -->
+      <nav class="menu" id="menu" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Sobre mim</a></li>
+          <li><a href="formacao.html">Formação</a></li>
+          <li><a href="portfolio.html">Portfólio</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+
+      <!-- Botão que alterna entre tema claro e escuro (JavaScript) -->
+      <button type="button" class="botao-icone" id="botao-tema" aria-label="Alternar tema">🌙</button>
+      <!-- Botão "hambúrguer": só aparece no celular (JavaScript abre/fecha o menu) -->
+      <button type="button" class="botao-icone botao-menu" id="botao-menu" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <!-- ===== Conteúdo principal da página ===== -->
+  <main>
+    <h1 class="titulo-pagina">Portfólio</h1>
+    <p class="subtitulo">Trabalhos que já desenvolvi. Esta página vai crescer junto com os meus projetos.</p>
+
+    <!-- Grade de projetos: 2 colunas no computador, 1 no celular -->
+    <div class="grade-projetos">
+
+      <!-- Projeto 1: este próprio site -->
+      <article class="cartao projeto">
+        <div class="projeto-capa" aria-hidden="true">💼</div>
+        <h2>Portfólio pessoal</h2>
+        <p>
+          Este site. Currículo online com 4 páginas, menu responsivo, tema claro/escuro
+          e formulário de contato com validação, feito sem frameworks e publicado no GitHub Pages.
+        </p>
+        <ul class="tecnologias">
+          <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>GitHub Pages</li>
+        </ul>
+        <div class="links-projeto">
+          <a class="botao" href="https://alessandrothesantana-oss.github.io/portfolio-alessandro-santana/" target="_blank" rel="noopener">Ver site</a>
+          <a class="botao botao-secundario" href="https://github.com/alessandrothesantana-oss/portfolio-alessandro-santana" target="_blank" rel="noopener">Código no GitHub</a>
+        </div>
+      </article>
+
+      <!-- Card que leva ao perfil do GitHub, onde ficarão os próximos projetos -->
+      <article class="cartao projeto">
+        <div class="projeto-capa" aria-hidden="true">🚀</div>
+        <h2>Próximos projetos</h2>
+        <p>
+          Os trabalhos que eu desenvolver no curso e por conta própria serão publicados
+          no meu perfil do GitHub. Acompanhe por lá.
+        </p>
+        <ul class="tecnologias">
+          <li>GitHub</li>
+        </ul>
+        <div class="links-projeto">
+          <a class="botao botao-secundario" href="https://github.com/alessandrothesantana-oss" target="_blank" rel="noopener">Meu perfil no GitHub</a>
+        </div>
+      </article>
+
+    </div>
+
+  </main>
+
+  <!-- ===== Rodapé ===== -->
+  <footer class="rodape">
+    <p>&copy; <span id="ano">2026</span> Alessandro Santana de Araújo · Feito com HTML, CSS e JavaScript puros</p>
+  </footer>
+
+  <!-- Script carregado no final para não atrasar a exibição da página -->
+  <script src="js/script.js"></script>
+</body>
+</html>

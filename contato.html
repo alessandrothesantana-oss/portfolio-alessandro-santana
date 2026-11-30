@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Metadados básicos e responsividade -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entre em contato com Alessandro Santana de Araújo.">
+  <meta name="author" content="Alessandro Santana de Araújo">
+  <title>Contato | Alessandro Santana</title>
+  <!-- Folha de estilos única, compartilhada por todas as páginas -->
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ===== Cabeçalho com o menu fixo (igual em todas as páginas) ===== -->
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <a href="index.html" class="logo">Alessandro<span>.</span></a>
+
+      <!-- Menu principal: os 4 links obrigatórios -->
+      <nav class="menu" id="menu" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Sobre mim</a></li>
+          <li><a href="formacao.html">Formação</a></li>
+          <li><a href="portfolio.html">Portfólio</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+
+      <!-- Botão que alterna entre tema claro e escuro (JavaScript) -->
+      <button type="button" class="botao-icone" id="botao-tema" aria-label="Alternar tema">🌙</button>
+      <!-- Botão "hambúrguer": só aparece no celular (JavaScript abre/fecha o menu) -->
+      <button type="button" class="botao-icone botao-menu" id="botao-menu" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <!-- ===== Conteúdo principal da página ===== -->
+  <main>
+    <h1 class="titulo-pagina">Contato</h1>
+    <p class="subtitulo">Quer falar comigo? Mande uma mensagem pelo formulário ou pelo e-mail.</p>
+
+    <div class="contato-grade">
+      <!-- Informações de contato -->
+      <section class="cartao">
+        <h2>Onde me encontrar</h2>
+        <ul class="lista-contato">
+          <li><strong>E-mail</strong><a href="mailto:alessandrothesantana@gmail.com">alessandrothesantana@gmail.com</a></li>
+          <li><strong>GitHub</strong><a href="https://github.com/alessandrothesantana-oss" target="_blank" rel="noopener">github.com/alessandrothesantana-oss</a></li>
+          <li><strong>Localização</strong>Brasília/DF</li>
+        </ul>
+      </section>
+
+      <!-- Formulário: novalidate desliga a validação do navegador,
+           pois a validação é feita pelo JavaScript (js/script.js) -->
+      <section class="cartao">
+        <h2>Envie uma mensagem</h2>
+        <form id="form-contato" novalidate>
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" autocomplete="name">
+            <span class="mensagem-erro" aria-live="polite"></span>
+          </div>
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="usuario@dominio.com" autocomplete="email">
+            <span class="mensagem-erro" aria-live="polite"></span>
+          </div>
+          <div class="campo">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Escreva sua mensagem aqui"></textarea>
+            <span class="mensagem-erro" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="botao">Enviar mensagem</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Modal de confirmação: aparece após o envio simulado -->
+    <div class="modal-fundo" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <div class="modal">
+        <div class="emoji" aria-hidden="true">✅</div>
+        <h2 id="modal-titulo">Mensagem enviada com sucesso!</h2>
+        <p>Obrigado pelo contato. Vou responder o mais rápido possível.</p>
+        <button type="button" class="botao" id="fechar-modal">Fechar</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== Rodapé ===== -->
+  <footer class="rodape">
+    <p>&copy; <span id="ano">2026</span> Alessandro Santana de Araújo · Feito com HTML, CSS e JavaScript puros</p>
+  </footer>
+
+  <!-- Script carregado no final para não atrasar a exibição da página -->
+  <script src="js/script.js"></script>
+</body>
+</html>

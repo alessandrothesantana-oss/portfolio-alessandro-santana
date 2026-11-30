@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Metadados básicos e responsividade -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formação acadêmica e idiomas de Alessandro Santana de Araújo.">
+  <meta name="author" content="Alessandro Santana de Araújo">
+  <title>Formação | Alessandro Santana</title>
+  <!-- Folha de estilos única, compartilhada por todas as páginas -->
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ===== Cabeçalho com o menu fixo (igual em todas as páginas) ===== -->
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <a href="index.html" class="logo">Alessandro<span>.</span></a>
+
+      <!-- Menu principal: os 4 links obrigatórios -->
+      <nav class="menu" id="menu" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Sobre mim</a></li>
+          <li><a href="formacao.html">Formação</a></li>
+          <li><a href="portfolio.html">Portfólio</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+
+      <!-- Botão que alterna entre tema claro e escuro (JavaScript) -->
+      <button type="button" class="botao-icone" id="botao-tema" aria-label="Alternar tema">🌙</button>
+      <!-- Botão "hambúrguer": só aparece no celular (JavaScript abre/fecha o menu) -->
+      <button type="button" class="botao-icone botao-menu" id="botao-menu" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <!-- ===== Conteúdo principal da página ===== -->
+  <main>
+    <h1 class="titulo-pagina">Formação</h1>
+    <p class="subtitulo">Minha formação acadêmica, idiomas e o que venho aprendendo.</p>
+
+    <!-- Formação educacional em formato de linha do tempo -->
+    <section class="cartao">
+      <h2>Formação acadêmica</h2>
+      <ol class="linha-tempo">
+        <li>
+          <span class="periodo">Em andamento</span>
+          <span class="etiqueta">Último semestre</span>
+          <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
+          <p>Centro Universitário Internacional Uninter (EAD)</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Conteúdos estudados no curso -->
+    <section class="cartao">
+      <h2>O que estudo no curso</h2>
+      <ul class="lista-competencias">
+        <li>Lógica de programação e algoritmos</li>
+        <li>Banco de dados e SQL</li>
+        <li>Engenharia de software</li>
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>Git e GitHub</li>
+      </ul>
+    </section>
+
+    <!-- Idiomas com barra de nível -->
+    <section class="cartao">
+      <h2>Idiomas</h2>
+      <div class="idioma">
+        <div class="idioma-topo"><span>Português</span><span>Nativo</span></div>
+        <div class="barra"><div class="barra-preenchida" style="width: 100%;"></div></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Rodapé ===== -->
+  <footer class="rodape">
+    <p>&copy; <span id="ano">2026</span> Alessandro Santana de Araújo · Feito com HTML, CSS e JavaScript puros</p>
+  </footer>
+
+  <!-- Script carregado no final para não atrasar a exibição da página -->
+  <script src="js/script.js"></script>
+</body>
+</html>

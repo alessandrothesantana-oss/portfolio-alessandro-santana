@@ -1,0 +1,587 @@
+/* =========================================================
+   Portfólio de Alessandro Santana de Araújo
+   Folha de estilos principal (CSS3 puro, sem frameworks)
+   ========================================================= */
+
+/* ---------- Variáveis de cor: tema CLARO (padrão) ---------- */
+:root {
+  --cor-fundo: #f6f4f0;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1f2328;
+  --cor-texto-suave: #5b6169;
+  --cor-destaque: #2f6f5e;       /* verde petróleo */
+  --cor-destaque-suave: #e2efe9;
+  --cor-borda: #e1ddd5;
+  --cor-erro: #b3261e;
+  --sombra: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --raio: 12px;
+  --largura-max: 960px;
+}
+
+/* ---------- Tema ESCURO: ativado pela classe .tema-escuro no <body> (via JavaScript) ---------- */
+body.tema-escuro {
+  --cor-fundo: #15181c;
+  --cor-superficie: #1e2227;
+  --cor-texto: #e8e6e3;
+  --cor-texto-suave: #a3a9b0;
+  --cor-destaque: #6cc3a8;
+  --cor-destaque-suave: #233a33;
+  --cor-borda: #2e343b;
+  --cor-erro: #f2827a;
+  --sombra: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Reset básico ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.3s, color 0.3s; /* troca de tema suave */
+}
+
+a {
+  color: var(--cor-destaque);
+}
+
+/* ---------- Cabeçalho e menu fixo no topo ---------- */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+  box-shadow: var(--sombra);
+}
+
+.cabecalho-conteudo {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+  color: var(--cor-texto);
+  margin-right: auto; /* empurra o menu para a direita */
+}
+
+.logo span {
+  color: var(--cor-destaque);
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.menu a {
+  display: block;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--cor-texto-suave);
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.menu a:hover {
+  background: var(--cor-destaque-suave);
+  color: var(--cor-destaque);
+}
+
+/* Link da página atual (classe adicionada pelo JavaScript) */
+.menu a.ativo {
+  background: var(--cor-destaque);
+  color: #fff;
+}
+
+body.tema-escuro .menu a.ativo {
+  color: #10241e;
+}
+
+/* Botões do cabeçalho: tema e menu mobile */
+.botao-icone {
+  background: transparent;
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-texto);
+  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.botao-icone:hover {
+  background: var(--cor-destaque-suave);
+}
+
+/* O botão "hambúrguer" só aparece em telas pequenas */
+.botao-menu {
+  display: none;
+}
+
+/* ---------- Conteúdo principal ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+.titulo-pagina {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.subtitulo {
+  color: var(--cor-texto-suave);
+  margin-bottom: 2rem;
+}
+
+.cartao {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.5rem;
+  box-shadow: var(--sombra);
+  margin-bottom: 1.25rem;
+}
+
+.cartao h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+  color: var(--cor-destaque);
+}
+
+/* ---------- Página Sobre mim ---------- */
+.apresentacao {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+/* Avatar com as iniciais (substituível por uma foto) */
+.avatar {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cor-destaque), #9cc9b8);
+  color: #fff;
+  font-size: 3.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: cover;
+}
+
+.apresentacao h1 {
+  font-size: 2.1rem;
+  line-height: 1.2;
+}
+
+.cargo {
+  color: var(--cor-destaque);
+  font-weight: 600;
+  margin: 0.35rem 0 0.75rem;
+}
+
+.dados-rapidos {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dados-rapidos li {
+  background: var(--cor-destaque-suave);
+  color: var(--cor-texto);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.grade-hobbies {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.hobby {
+  text-align: center;
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.hobby .emoji {
+  font-size: 2rem;
+  display: block;
+}
+
+.hobby h3 {
+  margin: 0.4rem 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.hobby p {
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Página Formação: linha do tempo ---------- */
+.linha-tempo {
+  list-style: none;
+  border-left: 3px solid var(--cor-destaque);
+  padding-left: 1.5rem;
+}
+
+.linha-tempo li {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+/* Bolinha da linha do tempo */
+.linha-tempo li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.5rem - 9px);
+  top: 0.35rem;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--cor-superficie);
+  border: 3px solid var(--cor-destaque);
+}
+
+.linha-tempo h3 {
+  font-size: 1.1rem;
+}
+
+.periodo {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  margin-bottom: 0.3rem;
+}
+
+.etiqueta {
+  display: inline-block;
+  background: var(--cor-destaque-suave);
+  color: var(--cor-destaque);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  margin-left: 0.4rem;
+}
+
+/* Barras de nível de idioma */
+.idioma {
+  margin-bottom: 1rem;
+}
+
+.idioma-topo {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+.barra {
+  height: 8px;
+  background: var(--cor-borda);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.3rem;
+}
+
+.barra-preenchida {
+  height: 100%;
+  background: var(--cor-destaque);
+  border-radius: 999px;
+}
+
+.lista-competencias {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lista-competencias li {
+  border: 1px solid var(--cor-borda);
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Página Portfólio ---------- */
+.grade-projetos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.projeto {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.projeto-capa {
+  height: 120px;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  background: var(--cor-destaque-suave);
+}
+
+.projeto p {
+  color: var(--cor-texto-suave);
+  flex: 1;
+}
+
+.tecnologias {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.9rem 0;
+}
+
+.tecnologias li {
+  font-size: 0.8rem;
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  padding: 0.1rem 0.55rem;
+  border-radius: 6px;
+}
+
+.links-projeto {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Botão padrão do site */
+.botao {
+  display: inline-block;
+  background: var(--cor-destaque);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+body.tema-escuro .botao {
+  color: #10241e;
+}
+
+.botao:hover {
+  opacity: 0.88;
+}
+
+.botao-secundario {
+  background: transparent;
+  color: var(--cor-destaque);
+  border: 1px solid var(--cor-destaque);
+}
+
+body.tema-escuro .botao-secundario {
+  color: var(--cor-destaque);
+}
+
+/* ---------- Página Contato ---------- */
+.contato-grade {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.lista-contato {
+  list-style: none;
+}
+
+.lista-contato li {
+  margin-bottom: 0.9rem;
+}
+
+.lista-contato strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  font-weight: 500;
+}
+
+.campo {
+  margin-bottom: 1.1rem;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font: inherit;
+}
+
+.campo textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: 2px solid var(--cor-destaque);
+  border-color: transparent;
+}
+
+/* Estado de erro de um campo (classe adicionada pelo JavaScript) */
+.campo.com-erro input,
+.campo.com-erro textarea {
+  border-color: var(--cor-erro);
+}
+
+.mensagem-erro {
+  display: block;
+  color: var(--cor-erro);
+  font-size: 0.85rem;
+  min-height: 1.2em;
+  margin-top: 0.25rem;
+}
+
+/* ---------- Modal de confirmação ---------- */
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none; /* escondido até o JavaScript exibir */
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+}
+
+.modal-fundo.visivel {
+  display: flex;
+}
+
+.modal {
+  background: var(--cor-superficie);
+  border-radius: var(--raio);
+  padding: 2rem;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal .emoji {
+  font-size: 2.5rem;
+}
+
+.modal h2 {
+  margin: 0.5rem 0;
+}
+
+.modal p {
+  color: var(--cor-texto-suave);
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  text-align: center;
+  padding: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  border-top: 1px solid var(--cor-borda);
+}
+
+/* =========================================================
+   Responsividade: tablets e celulares
+   ========================================================= */
+@media (max-width: 760px) {
+  /* Mostra o botão hambúrguer e esconde o menu até ser aberto */
+  .botao-menu {
+    display: block;
+  }
+
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--cor-superficie);
+    border-bottom: 1px solid var(--cor-borda);
+    display: none;
+  }
+
+  /* Classe alternada pelo JavaScript ao clicar no hambúrguer */
+  .menu.aberto {
+    display: block;
+  }
+
+  .menu ul {
+    flex-direction: column;
+    padding: 0.5rem 1rem 1rem;
+  }
+
+  .apresentacao {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .dados-rapidos {
+    justify-content: center;
+  }
+
+  .grade-hobbies,
+  .grade-projetos,
+  .contato-grade {
+    grid-template-columns: 1fr;
+  }
+
+  .titulo-pagina {
+    font-size: 1.6rem;
+  }
+}
